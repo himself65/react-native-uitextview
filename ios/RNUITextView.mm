@@ -387,8 +387,7 @@ static NSLineBreakMode RCTNSLineBreakModeFromEllipsizeMode(RNUITextViewEllipsize
     // anywhere asks each of them. It only ever clears a selection, so with
     // none there is nothing to decide: skip the window-wide hit test, which
     // a screen of these views would otherwise run once per view per touch.
-    UITextRange *selection = _textView.selectedTextRange;
-    if (selection == nil || selection.isEmpty) {
+    if (_textView.selectedRange.length == 0) {
       return NO;
     }
     UIWindow *window = touch.window;
